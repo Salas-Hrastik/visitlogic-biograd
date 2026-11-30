@@ -18,8 +18,9 @@ const SNAPSHOT_PATH = './data/osm_snapshot.json';
 
 // ─── Overpass API upit ────────────────────────────────────────────────────────
 const QUERY = `
-[out:json][timeout:90];
-area["name"="Biograd na Moru"]["admin_level"="8"]->.grad;
+[out:json][timeout:180];
+rel["name"="Biograd na Moru"]["admin_level"="8"]["boundary"="administrative"];
+map_to_area->.grad;
 (
   node["amenity"~"restaurant|cafe|bar|fast_food|pub|nightclub|ice_cream"](area.grad);
   way["amenity"~"restaurant|cafe|bar|fast_food|pub|nightclub|ice_cream"](area.grad);
@@ -49,7 +50,7 @@ async function fetchOSM() {
             'User-Agent': 'visitlogic-biograd-bot/1.0 (tourism chatbot; contact: info@visitlogic.hr)'
           },
           body: `data=${encodeURIComponent(QUERY)}`,
-          signal: AbortSignal.timeout(120_000)
+          signal: AbortSignal.timeout(200_000)
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
