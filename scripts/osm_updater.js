@@ -6,13 +6,19 @@
 import { db } from '../api/_database.js';
 import { writeFileSync, readFileSync, existsSync } from 'fs';
 
-const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
+// Glavni poslužitelj + rezervni (javni Overpass zna vratiti 502/504 kad je preopterećen)
+const OVERPASS_URLS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
+const ATTEMPTS_PER_SERVER = 2;
 const TODAY = new Date().toISOString().split('T')[0];
 const SNAPSHOT_PATH = './data/osm_snapshot.json';
 
 // ─── Overpass API upit ────────────────────────────────────────────────────────
 const QUERY = `
-[out:json][timeout:30];
+[out:json][timeout:90];
 area["name"="Biograd na Moru"]["admin_level"="8"]->.grad;
 (
   node["amenity"~"restaurant|cafe|bar|fast_food|pub|nightclub|ice_cream"](area.grad);
@@ -28,18 +34,41 @@ out body;
 
 // ─── Dohvati OSM podatke ──────────────────────────────────────────────────────
 async function fetchOSM() {
-  console.log('🌐 Dohvaćam podatke s Overpass API-ja...');
-  const res = await fetch(OVERPASS_URL, {
-    method: 'POST',
-    headers: {
-      'Accept': '*/*',
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'visitlogic-biograd-bot/1.0 (tourism chatbot; contact: info@visitlogic.hr)'
-    },
-    body: `data=${encodeURIComponent(QUERY)}`
-  });
-  if (!res.ok) throw new Error(`Overpass greška: ${res.status}`);
-  return res.json();
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const errors = [];
+  for (const url of OVERPASS_URLS) {
+    for (let attempt = 1; attempt <= ATTEMPTS_PER_SERVER; attempt++) {
+      const host = new URL(url).host;
+      console.log(`🌐 Dohvaćam podatke s Overpass API-ja (${host}, pokušaj ${attempt}/${ATTEMPTS_PER_SERVER})...`);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Accept': '*/*',
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': 'visitlogic-biograd-bot/1.0 (tourism chatbot; contact: info@visitlogic.hr)'
+          },
+          body: `data=${encodeURIComponent(QUERY)}`,
+          signal: AbortSignal.timeout(120_000)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        // Overpass zna vratiti 200 s praznim rezultatom i porukom o grešci u "remark"
+        if (!Array.isArray(data.elements)) throw new Error('odgovor bez "elements"');
+        if (data.remark && /error|timed out|out of memory/i.test(data.remark)) {
+          throw new Error(`remark: ${data.remark.slice(0, 200)}`);
+        }
+        if (data.elements.length === 0) throw new Error('prazan rezultat (0 objekata)');
+        return data;
+      } catch (err) {
+        const msg = `${host} #${attempt}: ${err.message}`;
+        errors.push(msg);
+        console.warn(`⚠️  ${msg}`);
+        if (attempt < ATTEMPTS_PER_SERVER) await sleep(15_000 * attempt);
+      }
+    }
+  }
+  throw new Error(`Overpass nedostupan na svim poslužiteljima:\n  ${errors.join('\n  ')}`);
 }
 
 // ─── Normalizacija OSM elemenata ──────────────────────────────────────────────
