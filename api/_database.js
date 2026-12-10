@@ -2401,6 +2401,20 @@ export const db = {
         "web": "https://bnm-portal.com/biograd-slavi-peto-jubilarno-izdanje-bozicne-utrke-prijave-su-pocele/"
       },
       {
+        "naziv": "S bijelim štapom put planina — putopisno predavanje Željka Brdala",
+        "opis": "Putopisno predavanje Željka Brdala \"S bijelim štapom put planina\", u 18:00 h.",
+        "termin": "11.12.2026",
+        "lokacija": "Biograd na Moru",
+        "web": "https://www.discover-biograd.com/dogadanja/kalendar-dogadanja"
+      },
+      {
+        "naziv": "Božićna radionica za djecu",
+        "opis": "Božićna dječja radionica u suradnji s Društvom \"Naša djeca\", u 17:00 h.",
+        "termin": "18.12.2026",
+        "lokacija": "Gradska knjižnica Biograd na Moru, Šetalište kneza Branimira 52",
+        "web": "https://www.discover-biograd.com/dogadanja/kalendar-dogadanja"
+      },
+      {
         "naziv": "Biogradska noć",
         "opis": "Tradicionalna ljetna manifestacija posvećena Danu pobjede i domovinske zahvalnosti, koja na biogradskoj rivi okuplja tisuće posjetitelja — koncerti, gastronomska ponuda, defile osvijetljenih brodova i piromuzički vatromet.",
         "termin": "kolovoz (tradicionalno 4. kolovoza; sljedeći program još nije objavljen)",
