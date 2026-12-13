@@ -2394,13 +2394,6 @@ export const db = {
         "web": "https://www.discover-biograd.com/dogadanja/kalendar-dogadanja"
       },
       {
-        "naziv": "Božićna utrka 2026",
-        "opis": "Peto, jubilarno izdanje utrke Atletskog kluba Biograd. Program počinje u 11:00 dječjim utrkama (100–500 m), a u 12:30 startaju odrasli na 1 km, 5 km i memorijalnoj utrci \"Ten for Jole\" na 10 km. Kotizacija: 10 € za djecu, 20 € za odrasle. Kontakt: aklubbiograd@gmail.com.",
-        "termin": "12.12.2026",
-        "lokacija": "Riva, ispred zgrade gradske uprave, Biograd na Moru",
-        "web": "https://bnm-portal.com/biograd-slavi-peto-jubilarno-izdanje-bozicne-utrke-prijave-su-pocele/"
-      },
-      {
         "naziv": "Božićna radionica za djecu",
         "opis": "Božićna dječja radionica u suradnji s Društvom \"Naša djeca\", u 17:00 h.",
         "termin": "18.12.2026",
