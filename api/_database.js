@@ -2401,6 +2401,13 @@ export const db = {
         "web": "https://www.discover-biograd.com/dogadanja/kalendar-dogadanja"
       },
       {
+        "naziv": "Bakalarijada",
+        "opis": "Bakalarijada u organizaciji Srednje škole Biograd, u 11:00 h. U slučaju kiše održava se na gradskoj tržnici.",
+        "termin": "18.12.2026",
+        "lokacija": "Centralni park (pored kolodvora), Biograd na Moru",
+        "web": "https://www.discover-biograd.com/dogadanja/kalendar-dogadanja"
+      },
+      {
         "naziv": "Biogradska noć",
         "opis": "Tradicionalna ljetna manifestacija posvećena Danu pobjede i domovinske zahvalnosti, koja na biogradskoj rivi okuplja tisuće posjetitelja — koncerti, gastronomska ponuda, defile osvijetljenih brodova i piromuzički vatromet.",
         "termin": "kolovoz (tradicionalno 4. kolovoza; sljedeći program još nije objavljen)",
