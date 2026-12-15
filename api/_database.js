@@ -1808,6 +1808,21 @@ export const db = {
         "recenzija_url": ""
       },
       {
+        "naziv": "JAKOVINA TRAVEL putnička agencija",
+        "opis": "Putnička agencija u Biogradu na Moru s popisa Turističke zajednice; za ponudu i radno vrijeme obratite se izravno agenciji.",
+        "tip": "turistička agencija",
+        "lokacija": "Učka 11, Biograd na Moru",
+        "telefon": "+385 98 934 8395",
+        "email": "jakovinatravel@gmail.com",
+        "slika": "",
+        "web": "https://jakovina-travel-putnicka-agencija.hr",
+        "karta": "https://maps.google.com/?q=U%C4%8Dka%2011%2C%20Biograd%20na%20Moru",
+        "ocjena": "",
+        "recenzija": "",
+        "recenzija_izvor": "",
+        "recenzija_url": ""
+      },
+      {
         "naziv": "Turistička agencija Leut",
         "opis": "Agencija, darovni dućan i mjenjačnica: apartmani i sobe, najam vozila i plovila, robinzonski odmor na Kornatima, kanu safari na Zrmanji i izleti.",
         "tip": "turistička agencija",
